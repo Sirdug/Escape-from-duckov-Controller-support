@@ -29,10 +29,10 @@ namespace DuckovPad
 
         public static readonly List<PadBinding> All = new List<PadBinding>
         {
-            new PadBinding { Section = "Steam Deck back buttons", Field = "DeckSprint", Label = "Sprint (extra button)" },
-            new PadBinding { Section = "Steam Deck back buttons", Field = "DeckReload", Label = "Reload (extra button)" },
-            new PadBinding { Section = "Steam Deck back buttons", Field = "DeckInteract", Label = "Interact (extra button)" },
-            new PadBinding { Section = "Steam Deck back buttons", Field = "DeckLockOn", Label = "Lock on (extra button)" },
+            new PadBinding { Section = "Extra button actions", Field = "DeckSprint", Label = "Sprint (extra button)" },
+            new PadBinding { Section = "Extra button actions", Field = "DeckReload", Label = "Reload (extra button)" },
+            new PadBinding { Section = "Extra button actions", Field = "DeckInteract", Label = "Interact (extra button)" },
+            new PadBinding { Section = "Extra button actions", Field = "DeckLockOn", Label = "Lock on (extra button)" },
             // ---------------- On foot ----------------
             new PadBinding { Section = "On foot", Field = "Fire", Label = "Fire" },
             new PadBinding { Section = "On foot", Field = "Ads", Label = "Aim down sights" },

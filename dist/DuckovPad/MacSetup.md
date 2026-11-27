@@ -76,5 +76,5 @@ Rumble availability depends on the controller's Mac input backend.
 
 With the .NET 10 SDK installed, run `bash scripts/build-macos.sh` from the repo.
 For a different Steam library, set `GAME_MANAGED` to the app's
-`Contents/Resources/Data/Managed` directory. The script builds, runs both check
+`Contents/Resources/Data/Managed` directory. The script builds, runs the check
 suites, and refreshes the distributable DLL without changing installed mods.

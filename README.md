@@ -26,6 +26,7 @@ The base game ships with Unity Input System support, but it has almost no usable
 
 - Xbox, PlayStation, Switch, Steam Deck, and Steam Input detection
 - In-game Controller tab with settings + remapping
+- 8BitDo Ultimate 2 Wireless rear paddle bindings through Steam Input
 - Modifier layer using LB for secondary actions
 - Button prompt HUD and contextual help
 - Rumble support
@@ -156,13 +157,22 @@ Button names support:
 - Xbox names such as `A`, `B`, `X`, `Y`, `LB`, `RB`, `LT`, `RT`, `L3`, `R3`, `Start`, `Select`, `DpadUp`
 - PlayStation names such as `Cross`, `Circle`, `Square`, `Triangle`, `L1`, `R1`
 - Unity names such as `buttonSouth`, `leftShoulder`, `dpad/up`
+- `PL` and `PR` for the 8BitDo Ultimate 2 Wireless rear paddles, after the
+  [Steam Input setup](dist/DuckovPad/8BitDoSetup.md)
 
 Chords are combined with `+`, for example:
 
 - `LB+DpadUp`
 - `LB+RB+Start`
+- `PL+A`
 
 A more specific chord wins over a less specific one. Set a binding to `""` to unbind it.
+
+For the 8BitDo Ultimate 2 Wireless, Steam must expose the paddles independently;
+map PL to **Home** and PR to **End** in the game's Steam Input layout first.
+Then select an action in **Options → Controller** and press the paddle. The
+[setup guide](dist/DuckovPad/8BitDoSetup.md) covers connection mode, firmware,
+and preserving the normal button bindings.
 
 ### File-only settings
 
@@ -279,6 +289,14 @@ dotnet run --project tests/NavigationChecks/NavigationChecks.csproj -c Release
 dotnet run --project tests/ControllerChecks/ControllerChecks.csproj -c Release
 ```
 
+```bash
+dotnet run --project tests/PadChecks/PadChecks.csproj -c Release
+```
+
+```bash
+dotnet run --project tests/QuickSlotChecks/QuickSlotChecks.csproj -c Release
+```
+
 ### Project layout
 
 ```text
@@ -320,6 +338,8 @@ research/
 tests/
   NavigationChecks/
   ControllerChecks/
+  PadChecks/
+  QuickSlotChecks/
 ```
 
 ---
@@ -330,6 +350,7 @@ tests/
 - PlayStation controller support is still buggy and incomplete right now. Full support is not reliable yet and is expected to improve over time.
 - macOS fixes are compiled against the Mac game and regression checked; live Xbox Bluetooth/USB input, cursor handoff, and rumble still require verification.
 - Steam Deck gyro, trackpad, rear buttons, touch, rumble, and reconnect behavior need hardware verification.
+- 8BitDo Ultimate 2 Wireless paddle bindings need live hardware verification.
 - The game’s native interaction prompts still show keyboard keys; DuckovPad adds a controller prompt bar alongside them.
 - Text entry still requires a keyboard.
 - A game update that renames `InputManager._aimMousePosCache` or `CharacterInputControl.Update` would break core aim logic.

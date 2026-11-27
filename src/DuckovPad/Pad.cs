@@ -58,6 +58,10 @@ namespace DuckovPad
                 { "L5", "deckL5" },
                 { "R5", "deckR5" },
 
+                // 8BitDo Ultimate 2 rear paddles, passed through Steam Input.
+                { "PL", "ultimate2PL" },
+                { "PR", "ultimate2PR" },
+
                 // Nintendo (physical position, not label)
                 { "ZL", "leftTrigger" },
                 { "ZR", "rightTrigger" },
@@ -294,7 +298,7 @@ namespace DuckovPad
         /// <summary>All button controls, trigger-friendly first for capture priority.</summary>
         private static readonly string[] CaptureTriggerOrder =
         {
-            "deckL4", "deckR4", "deckL5", "deckR5",
+            "deckL4", "deckR4", "deckL5", "deckR5", "ultimate2PL", "ultimate2PR",
             "buttonSouth", "buttonEast", "buttonWest", "buttonNorth",
             "dpad/up", "dpad/down", "dpad/left", "dpad/right",
             "start", "select",
@@ -305,6 +309,7 @@ namespace DuckovPad
         /// <summary>Same controls in modifier-first order for chord display.</summary>
         private static readonly string[] CaptureModifierOrder =
         {
+            "deckL4", "deckR4", "deckL5", "deckR5", "ultimate2PL", "ultimate2PR",
             "leftShoulder", "rightShoulder", "leftTrigger", "rightTrigger",
             "leftStickPress", "rightStickPress", "start", "select",
             "dpad/up", "dpad/down", "dpad/left", "dpad/right",
@@ -316,6 +321,7 @@ namespace DuckovPad
             new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
             {
                 { "deckL4", "L4" }, { "deckR4", "R4" }, { "deckL5", "L5" }, { "deckR5", "R5" },
+                { "ultimate2PL", "PL" }, { "ultimate2PR", "PR" },
                 { "buttonSouth", "A" },
                 { "buttonEast", "B" },
                 { "buttonWest", "X" },
@@ -510,7 +516,7 @@ namespace DuckovPad
         {
             if (_gamepad == null || string.IsNullOrEmpty(canonicalName)) return null;
             // Steam Input's legacy gamepad has no extra grip channels. Reserved keyboard
-            // outputs allow all four grips to be independently remapped by this mod.
+            // outputs let the mod bind Deck grips and Ultimate 2 paddles independently.
             var keyboard = Keyboard.current;
             switch (canonicalName)
             {
@@ -518,6 +524,8 @@ namespace DuckovPad
                 case "deckR4": return keyboard?.f8Key;
                 case "deckL5": return keyboard?.f9Key;
                 case "deckR5": return keyboard?.f10Key;
+                case "ultimate2PL": return keyboard?.homeKey;
+                case "ultimate2PR": return keyboard?.endKey;
             }
 
             if (ControlCache.TryGetValue(canonicalName, out var cached))
@@ -548,7 +556,8 @@ namespace DuckovPad
         }
 
         public static bool ExtraButtonDown() => _gamepad != null &&
-            (WasPressed("deckL4") || WasPressed("deckR4") || WasPressed("deckL5") || WasPressed("deckR5"));
+            (WasPressed("deckL4") || WasPressed("deckR4") || WasPressed("deckL5") || WasPressed("deckR5") ||
+             WasPressed("ultimate2PL") || WasPressed("ultimate2PR"));
 
         /// <summary>Drop cached controls, e.g. after a controller is swapped.</summary>
         public static void InvalidateCache() => ControlCache.Clear();

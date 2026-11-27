@@ -14,5 +14,7 @@ fi
 "$dotnet_cmd" build "$repo_dir/src/DuckovPad/DuckovPad.csproj" -c Release "-p:GameManaged=$game_managed"
 "$dotnet_cmd" run --project "$repo_dir/tests/ControllerChecks/ControllerChecks.csproj" -c Release
 "$dotnet_cmd" run --project "$repo_dir/tests/NavigationChecks/NavigationChecks.csproj" -c Release "-p:GameManaged=$game_managed"
+"$dotnet_cmd" run --project "$repo_dir/tests/PadChecks/PadChecks.csproj" -c Release
+"$dotnet_cmd" run --project "$repo_dir/tests/QuickSlotChecks/QuickSlotChecks.csproj" -c Release
 cp "$repo_dir/src/DuckovPad/bin/Release/DuckovPad.dll" "$repo_dir/dist/DuckovPad/DuckovPad.dll"
 echo "Built and checked: $repo_dir/dist/DuckovPad/DuckovPad.dll"

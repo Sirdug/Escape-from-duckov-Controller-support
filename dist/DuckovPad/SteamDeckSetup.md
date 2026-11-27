@@ -47,7 +47,7 @@ In Steam's **Edit Layout → Buttons**, enable rear buttons and set these keyboa
 These outputs give the four grips independent inputs instead of duplicating face buttons.
 F7–F10 are reserved by the mod while a gamepad is connected. Remap L4/R4/L5/R5 to any listed
 action in **Options → Controller → Button mapping**. Assigning a grip elsewhere clears its
-old binding. The four initial extra actions also appear under **Steam Deck back buttons**.
+old binding. The four initial extra actions also appear under **Extra button actions**.
 Save the Steam layout as a personal layout when finished.
 
 ## Detection and verification

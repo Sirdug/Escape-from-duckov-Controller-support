@@ -63,6 +63,9 @@ namespace DuckovPad
             Note("Button mapping",
                 "Open a heading below and press the action you want to change, then press the button\n" +
                 "or combo to assign it. B cancels, Delete clears.", 3);
+            Note("8BitDo Ultimate 2",
+                "In Steam Input, map the back paddles PL to Home and PR to End.\n" +
+                "Then press a paddle here to bind it. See 8BitDoSetup.md for setup.", 3);
             PadBindingRow.CancelAllSilent();
             foreach (var group in PadBindings.All.Where(b => !b.IsReset).GroupBy(b => b.Section))
             {

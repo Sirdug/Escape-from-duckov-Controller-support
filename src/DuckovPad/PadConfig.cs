@@ -318,7 +318,8 @@ namespace DuckovPad
 
         /// <summary>
         /// Button names use Unity Input System gamepad control names, with friendly aliases:
-        /// A/B/X/Y, LB/RB, LT/RT, L3/R3, Start/Select, DpadUp/DpadDown/DpadLeft/DpadRight.
+        /// A/B/X/Y, LB/RB, LT/RT, L3/R3, Start/Select, DpadUp/DpadDown/DpadLeft/DpadRight,
+        /// Steam Deck L4/R4/L5/R5, and 8BitDo Ultimate 2 PL/PR through Steam Input.
         /// Prefix with "Mod+" (e.g. "LB+DpadUp") to require the modifier button.
         /// Leave empty to unbind.
         /// </summary>
